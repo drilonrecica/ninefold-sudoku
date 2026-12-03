@@ -106,7 +106,7 @@ jobs:
           node-version: 26
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 ./...
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
         working-directory: apps/server
       - run: pnpm audit --audit-level high
       - name: Generate ephemeral production build inputs

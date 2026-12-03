@@ -27,19 +27,19 @@ lint:
 
 generate:
 	mkdir -p contracts/generated/go/http contracts/generated/go/realtime contracts/generated/go/replay
-	go run github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@v2.8.0 \
+	go run github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@v2.9.0 \
 		-generate types,skip-prune -package http \
 		-o contracts/generated/go/http/types.gen.go contracts/openapi/ninefold.openapi.yaml
-	go run github.com/atombender/go-jsonschema@v0.23.1 \
+	go run github.com/atombender/go-jsonschema@v0.24.1 \
 		--only-models --min-sized-ints --struct-name-from-title --tags json \
 		-p realtime -o contracts/generated/go/realtime/types.gen.go \
 		contracts/websocket/client-message.schema.json \
 		contracts/websocket/server-message.schema.json
-	go run github.com/atombender/go-jsonschema@v0.23.1 \
+	go run github.com/atombender/go-jsonschema@v0.24.1 \
 		--only-models --min-sized-ints --struct-name-from-title --tags json \
 		-p replay -o contracts/generated/go/replay/types.gen.go \
 		contracts/replay/replay.schema.json contracts/replay/proof.schema.json
-	cd apps/server && go run github.com/sqlc-dev/sqlc/cmd/sqlc@v1.30.0 generate
+	cd apps/server && go run github.com/sqlc-dev/sqlc/cmd/sqlc@v1.31.1 generate
 	pnpm generate:contracts
 	gofmt -w contracts/generated/go apps/server/internal/persistence/gen
 

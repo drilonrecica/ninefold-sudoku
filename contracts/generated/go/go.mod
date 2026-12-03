@@ -1,8 +1,8 @@
 module github.com/drilonrecica/ninefold-sudoku/contracts/generated/go
 
-go 1.26.5
+go 1.27
 
-require github.com/oapi-codegen/runtime v1.6.0
+require github.com/oapi-codegen/runtime v1.9.1
 
 require (
 	github.com/apapsch/go-jsonmerge/v2 v2.0.0 // indirect

@@ -1,4 +1,4 @@
-FROM golang:1.26.5-alpine3.23 AS build
+FROM golang:1.27.4-alpine3.24 AS build
 WORKDIR /src
 COPY go.work ./
 COPY apps/server/go.mod apps/server/go.sum apps/server/
@@ -8,7 +8,7 @@ COPY apps/server apps/server
 ARG VERSION=unknown
 RUN cd apps/server && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=${VERSION}" -o /out/ninefold-api ./cmd/api
 
-FROM alpine:3.23
+FROM alpine:3.24
 ARG VERSION=unknown
 LABEL org.opencontainers.image.title="Ninefold Sudoku server" \
       org.opencontainers.image.version="${VERSION}"

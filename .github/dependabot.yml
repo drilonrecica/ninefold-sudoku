@@ -1,17 +1,50 @@
 version: 2
 updates:
   - package-ecosystem: gomod
-    directory: /apps/server
+    directories:
+      - /apps/server
+      - /contracts/generated/go
     schedule:
-      interval: monthly
+      interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # svelte-check and typescript-eslint do not support TypeScript 7 yet.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      # Keep @types/node on the Node.js major in use (26).
+      - dependency-name: '@types/node'
+        versions: ['>=27']
+  - package-ecosystem: docker
+    directories:
+      - /apps/server
+      - /apps/web
+      - /deploy
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Only even-numbered (LTS) Node.js majors.
+      - dependency-name: node
+        versions: ['25.x', '27.x', '29.x']
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]

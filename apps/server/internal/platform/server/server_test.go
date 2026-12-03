@@ -70,6 +70,9 @@ func TestLivenessAndGracefulShutdown(t *testing.T) {
 		t.Fatalf("unexpected liveness response: status=%d body=%s", response.StatusCode, body)
 	}
 
+	// Drop pooled connections, including any the transport dialed but never used;
+	// the server treats those as active and Shutdown would wait on them.
+	client.CloseIdleConnections()
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer cancel()
 	if err := instance.Shutdown(ctx); err != nil {
@@ -101,6 +104,9 @@ func TestReadinessWhenMigrated(t *testing.T) {
 		t.Fatalf("unexpected readiness response: status=%d body=%s", response.StatusCode, body)
 	}
 
+	// Drop pooled connections, including any the transport dialed but never used;
+	// the server treats those as active and Shutdown would wait on them.
+	client.CloseIdleConnections()
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer cancel()
 	if err := instance.Shutdown(ctx); err != nil {
@@ -145,6 +151,9 @@ func TestPrivateOperationsAndSecurityHeaders(t *testing.T) {
 		}
 	}
 
+	// Drop pooled connections, including any the transport dialed but never used;
+	// the server treats those as active and Shutdown would wait on them.
+	client.CloseIdleConnections()
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer cancel()
 	if err := instance.Shutdown(ctx); err != nil {
@@ -176,6 +185,9 @@ func TestNotReadyRejectsNewRoomsAndJoins(t *testing.T) {
 		}
 	}
 
+	// Drop pooled connections, including any the transport dialed but never used;
+	// the server treats those as active and Shutdown would wait on them.
+	client.CloseIdleConnections()
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer cancel()
 	if err := instance.Shutdown(ctx); err != nil {

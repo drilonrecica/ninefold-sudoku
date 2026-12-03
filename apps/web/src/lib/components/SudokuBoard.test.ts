@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/svelte';
 import { describe, expect, it, vi } from 'vitest';
 
-import type { MatchCell } from '$lib/game/types';
+import type { MatchCell } from '#lib/game/types.ts';
 
 import SudokuBoard from './SudokuBoard.svelte';
 

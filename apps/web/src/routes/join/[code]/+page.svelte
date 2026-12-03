@@ -2,9 +2,9 @@
   import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
 
-  import { ApiError, joinRoom, leaveRoom } from '$lib/api/client';
-  import { safeErrorKey } from '$lib/api/errors';
-  import { t } from '$lib/i18n';
+  import { ApiError, joinRoom, leaveRoom } from '#lib/api/client.ts';
+  import { safeErrorKey } from '#lib/api/errors.ts';
+  import { t } from '#lib/i18n/index.ts';
 
   let { data } = $props();
   let displayName = $state('');
@@ -123,9 +123,9 @@
             <p>{message}</p>
             {#if activeRoomCode}
               <div class="replacement-actions">
-                <a class="button secondary" href={`/room/${activeRoomCode}`}
-                  >Return to current room</a
-                >
+                <a class="button secondary" href={`/room/${activeRoomCode}`}>
+                  Return to current room
+                </a>
                 <button class="button" type="button" disabled={submitting} onclick={replaceRoom}>
                   Leave and join this room
                 </button>

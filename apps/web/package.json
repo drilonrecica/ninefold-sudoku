@@ -5,8 +5,8 @@
   "type": "module",
   "license": "MIT",
   "engines": {
-    "node": "24.18.0",
-    "pnpm": "11.12.0"
+    "node": ">=26",
+    "pnpm": "12.26.0"
   },
   "scripts": {
     "budget": "node scripts/check-bundle-budgets.mjs",
@@ -19,36 +19,40 @@
     "test": "TZ=UTC LANG=en_US.UTF-8 vitest run"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.10.2",
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
-    "@sveltejs/adapter-node": "5.5.7",
-    "@sveltejs/kit": "2.70.1",
-    "@sveltejs/vite-plugin-svelte": "7.2.0",
-    "@tailwindcss/vite": "4.3.3",
+    "@sveltejs/adapter-node": "6.0.6",
+    "@sveltejs/kit": "3.4.1",
+    "@sveltejs/vite-plugin-svelte": "7.3.2",
+    "@tailwindcss/vite": "4.3.5",
     "@testing-library/svelte": "5.4.2",
-    "@types/node": "26.1.1",
-    "@vitest/coverage-v8": "4.1.10",
+    "@types/node": "26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
     "ajv": "8.20.0",
-    "eslint": "10.7.0",
-    "eslint-config-prettier": "10.1.8",
-    "eslint-plugin-svelte": "3.22.0",
-    "fake-indexeddb": "6.2.4",
-    "globals": "17.7.0",
-    "jsdom": "29.1.1",
-    "playwright": "1.61.1",
-    "prettier": "3.9.6",
-    "prettier-plugin-svelte": "4.1.1",
-    "shadcn-svelte": "1.4.2",
-    "svelte": "5.56.7",
-    "svelte-check": "4.4.5",
-    "tailwindcss": "4.3.3",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.1.9",
+    "eslint-plugin-svelte": "3.24.1",
+    "fake-indexeddb": "6.2.8",
+    "globals": "17.15.0",
+    "jsdom": "31.0.1",
+    "playwright": "1.65.2",
+    "prettier": "3.10.1",
+    "prettier-plugin-svelte": "4.2.0",
+    "shadcn-svelte": "1.8.2",
+    "svelte": "5.59.2",
+    "svelte-check": "4.7.9",
+    "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.65.0",
-    "vite": "8.1.5",
-    "vitest": "4.1.10",
-    "yaml": "2.8.2"
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.1",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
   },
   "dependencies": {
-    "dexie": "4.2.1"
+    "dexie": "4.4.7"
+  },
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
   }
 }

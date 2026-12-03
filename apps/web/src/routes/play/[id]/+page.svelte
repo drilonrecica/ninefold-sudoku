@@ -3,30 +3,30 @@
   import { onMount } from 'svelte';
   import { SvelteMap } from 'svelte/reactivity';
 
-  import { createReplayCapability, type Room } from '$lib/api/client';
-  import NumberPad from '$lib/components/NumberPad.svelte';
-  import SudokuBoard from '$lib/components/SudokuBoard.svelte';
+  import { createReplayCapability, type Room } from '#lib/api/client.ts';
+  import NumberPad from '#lib/components/NumberPad.svelte';
+  import SudokuBoard from '#lib/components/SudokuBoard.svelte';
   import {
     applyMatchMessage,
     beginPending,
     displayedCell,
     initialMatchState,
     markPendingUncertain,
-  } from '$lib/game/match-reducer';
-  import { loadGamePreferences } from '$lib/game/preferences';
-  import type { Digit, MatchClientState, PendingCommand } from '$lib/game/types';
+  } from '#lib/game/match-reducer.ts';
+  import { loadGamePreferences } from '#lib/game/preferences.ts';
+  import type { Digit, MatchClientState, PendingCommand } from '#lib/game/types.ts';
   import {
     applyRoomMessage,
     initialRoomState,
     type RoomClientState,
     type ServerMessage,
-  } from '$lib/realtime/room-reducer';
+  } from '#lib/realtime/room-reducer.ts';
   import {
     loadCheckpointByMatchId,
     saveCheckpoint,
     type ConnectionCheckpoint,
-  } from '$lib/realtime/checkpoint';
-  import { RoomSocket } from '$lib/realtime/socket';
+  } from '#lib/realtime/checkpoint.ts';
+  import { RoomSocket } from '#lib/realtime/socket.ts';
 
   let { data } = $props();
   let matchState = $state<MatchClientState>({ ...initialMatchState, pending: new Map() });
@@ -462,12 +462,19 @@
             class="button"
             type="button"
             disabled={!roomState.isController || Boolean(rematchRequestId)}
-            onclick={rematch}>Rematch</button
+            onclick={rematch}
           >
+            Rematch
+          </button>
         {/if}
-        <button class="button secondary" type="button" disabled={replayLoading} onclick={viewReplay}
-          >{replayLoading ? 'Opening replay…' : 'View replay'}</button
+        <button
+          class="button secondary"
+          type="button"
+          disabled={replayLoading}
+          onclick={viewReplay}
         >
+          {replayLoading ? 'Opening replay…' : 'View replay'}
+        </button>
         <button class="button secondary" type="button" onclick={leaveMatch}>Return home</button>
       </div>
     </section>
@@ -481,11 +488,11 @@
               <span class={`player-symbol player-${(index % 6) + 1}`} aria-hidden="true">
                 {participantViews.get(participant.id)?.marker}
               </span>
-              <span
-                ><strong>{participant.name}</strong><small
-                  >{participant.isHost ? 'Host' : 'Player'}</small
-                ></span
-              >
+              <span>
+                <strong>{participant.name}</strong><small>
+                  {participant.isHost ? 'Host' : 'Player'}
+                </small>
+              </span>
               <span>{match.contributions[participant.id] ?? 0} entries</span>
             </li>
           {/each}
@@ -517,9 +524,9 @@
           <div class="lock-warning" role="status">
             <p>{selectedLocker.name} is working on this cell.</p>
             <button type="button" onclick={() => (lockWarning = null)}>Choose another</button>
-            <button type="button" onclick={() => selectCell(lockWarning!.cell, true)}
-              >Use anyway</button
-            >
+            <button type="button" onclick={() => selectCell(lockWarning!.cell, true)}>
+              Use anyway
+            </button>
           </div>
         {/if}
 
@@ -561,8 +568,10 @@
           class="button secondary leave"
           type="button"
           disabled={Boolean(leaveRequestId)}
-          onclick={leaveMatch}>Leave match</button
+          onclick={leaveMatch}
         >
+          Leave match
+        </button>
       </aside>
     </div>
   {/if}

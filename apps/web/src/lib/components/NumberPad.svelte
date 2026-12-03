@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Digit } from '$lib/game/types';
+  import type { Digit } from '#lib/game/types.ts';
 
   let {
     notesMode,
@@ -35,8 +35,10 @@
       class:active={notesMode}
       aria-pressed={notesMode}
       {disabled}
-      onclick={ontogglenotes}>Notes <span class="shortcut">N</span></button
+      onclick={ontogglenotes}
     >
+      Notes <span class="shortcut">N</span>
+    </button>
     {#if hintsEnabled}
       <button type="button" {disabled} onclick={() => onhint('Nudge')}>Nudge</button>
       <button type="button" {disabled} onclick={() => onhint('Reveal')}>Reveal</button>

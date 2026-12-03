@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
-  import { defaultGamePreferences, loadGamePreferences } from '$lib/game/preferences';
-  import { t } from '$lib/i18n';
-  import { clearSoloData } from '$lib/solo/storage';
+  import { defaultGamePreferences, loadGamePreferences } from '#lib/game/preferences.ts';
+  import { t } from '#lib/i18n/index.ts';
+  import { clearSoloData } from '#lib/solo/storage.ts';
 
   type Theme = 'system' | 'light' | 'dark';
 
@@ -118,27 +118,27 @@
         <option value="number-first">Number first</option>
       </select>
     </label>
-    <label
-      ><input type="checkbox" bind:checked={soundEnabled} onchange={saveGameplay} /> Sound</label
-    >
-    <label
-      ><input type="checkbox" bind:checked={hapticsEnabled} onchange={saveGameplay} /> Haptics when supported</label
-    >
+    <label>
+      <input type="checkbox" bind:checked={soundEnabled} onchange={saveGameplay} /> Sound
+    </label>
+    <label>
+      <input type="checkbox" bind:checked={hapticsEnabled} onchange={saveGameplay} /> Haptics when supported
+    </label>
     <p class="muted">Sound is off by default. Ninefold never auto-plays sound.</p>
   </section>
 
   <section class="panel">
     <h2>{t('settings.accessibility')}</h2>
-    <label
-      ><input type="checkbox" bind:checked={reducedMotion} onchange={saveAccessibility} /> Reduce motion</label
-    >
-    <label
-      ><input type="checkbox" bind:checked={highContrast} onchange={saveAccessibility} /> Enhance contrast</label
-    >
-    <label
-      ><input type="checkbox" bind:checked={largerLabels} onchange={saveAccessibility} /> Larger board
-      labels</label
-    >
+    <label>
+      <input type="checkbox" bind:checked={reducedMotion} onchange={saveAccessibility} /> Reduce motion
+    </label>
+    <label>
+      <input type="checkbox" bind:checked={highContrast} onchange={saveAccessibility} /> Enhance contrast
+    </label>
+    <label>
+      <input type="checkbox" bind:checked={largerLabels} onchange={saveAccessibility} /> Larger board
+      labels
+    </label>
     <a href="/how-to-play#keyboard">Review keyboard controls</a>
   </section>
 

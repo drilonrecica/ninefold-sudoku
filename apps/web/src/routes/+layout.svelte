@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
-  import ThemeSelector from '$lib/components/ThemeSelector.svelte';
-  import { pseudoLocalize, t } from '$lib/i18n';
+  import ThemeSelector from '#lib/components/ThemeSelector.svelte';
+  import { pseudoLocalize, t } from '#lib/i18n/index.ts';
 
   import '../app.css';
 

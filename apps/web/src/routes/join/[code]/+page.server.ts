@@ -1,8 +1,8 @@
 import { error } from '@sveltejs/kit';
 
-import type { RoomPreview } from '$lib/api/client';
-import { normalizeRoomCode } from '$lib/api/client';
-import { apiBaseUrl } from '$lib/server/api';
+import type { RoomPreview } from '#lib/api/client.ts';
+import { normalizeRoomCode } from '#lib/api/client.ts';
+import { apiBaseUrl } from '#lib/server/api.ts';
 
 import type { PageServerLoad } from './$types';
 

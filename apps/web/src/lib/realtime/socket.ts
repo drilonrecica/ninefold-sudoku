@@ -1,4 +1,4 @@
-import { createRequestId } from '$lib/api/client';
+import { createRequestId } from '#lib/api/client.ts';
 import type { ClientMessage } from '../../../../../contracts/generated/typescript/realtime/client';
 import type { ServerMessage } from '../../../../../contracts/generated/typescript/realtime/server';
 

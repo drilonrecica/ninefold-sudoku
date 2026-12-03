@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { replaceState } from '$app/navigation';
+  import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
   import { SvelteMap } from 'svelte/reactivity';
 
-  import SudokuBoard from '$lib/components/SudokuBoard.svelte';
-  import { replayStateAt, type ReplayDocument, type ReplayState } from '$lib/replay/reducer';
-  import { trustedReplayKeys } from '$lib/replay/trusted-keys';
-  import type { VerificationResult } from '$lib/replay/verifier';
+  import SudokuBoard from '#lib/components/SudokuBoard.svelte';
+  import { replayStateAt, type ReplayDocument, type ReplayState } from '#lib/replay/reducer.ts';
+  import { trustedReplayKeys } from '#lib/replay/trusted-keys.ts';
+  import type { VerificationResult } from '#lib/replay/verifier.ts';
 
   let { data } = $props();
   let replay = $state<ReplayDocument | null>(null);
@@ -71,7 +71,7 @@
   onMount(() => {
     const fragment = new URLSearchParams(location.hash.slice(1));
     capability = fragment.get('cap') ?? '';
-    replaceState(`${location.pathname}${location.search}`, {});
+    void goto(`${location.pathname}${location.search}`, { shallow: true, replace: true });
     if (!capability) {
       status = 'unavailable';
       return;
@@ -87,7 +87,7 @@
         replay = (await response.json()) as ReplayDocument;
         projection = replayStateAt(replay, 0);
         status = 'ready';
-        const { verifyReplay } = await import('$lib/replay/verifier');
+        const { verifyReplay } = await import('#lib/replay/verifier.ts');
         integrity = await verifyReplay(replay, trustedReplayKeys);
       })
       .catch(() => {
@@ -182,14 +182,18 @@
           >
             Previous
           </button>
+
           <button class="button" type="button" onclick={togglePlayback}>
             {playing ? 'Pause' : 'Play'}
           </button>
+
           <button
             type="button"
             onclick={() => seek(projection!.eventIndex + 1)}
-            disabled={projection.eventIndex === replay.events.length}>Next</button
+            disabled={projection.eventIndex === replay.events.length}
           >
+            Next
+          </button>
         </div>
         <label for="replay-position">Event {projection.eventIndex} of {replay.events.length}</label>
         <input
@@ -206,8 +210,10 @@
             <button
               type="button"
               aria-pressed={speed === value}
-              onclick={() => setSpeed(value as 0.5 | 1 | 2 | 4)}>{value}×</button
+              onclick={() => setSpeed(value as 0.5 | 1 | 2 | 4)}
             >
+              {value}×
+            </button>
           {/each}
         </fieldset>
         <h2>Players</h2>
@@ -215,11 +221,9 @@
           {#each replay.participants as participant (participant.id)}
             <li>
               <span>{participants.get(participant.id)?.marker} {participant.name}</span>
-              <span
-                >{projection.connections[participant.id] === false
-                  ? 'Disconnected'
-                  : 'Connected'}</span
-              >
+              <span>
+                {projection.connections[participant.id] === false ? 'Disconnected' : 'Connected'}
+              </span>
             </li>
           {/each}
         </ul>

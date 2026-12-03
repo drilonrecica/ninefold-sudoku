@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n/index.ts';
 
   const motifCells = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 </script>

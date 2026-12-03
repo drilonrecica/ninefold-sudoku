@@ -2,17 +2,17 @@
   import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
 
-  import type { Difficulty, Room } from '$lib/api/client';
-  import { safeErrorKeyFromCode } from '$lib/api/errors';
-  import { t } from '$lib/i18n';
+  import type { Difficulty, Room } from '#lib/api/client.ts';
+  import { safeErrorKeyFromCode } from '#lib/api/errors.ts';
+  import { t } from '#lib/i18n/index.ts';
   import {
     applyRoomMessage,
     initialRoomState,
     type ConnectionState,
     type RoomClientState,
     type ServerMessage,
-  } from '$lib/realtime/room-reducer';
-  import { RoomSocket } from '$lib/realtime/socket';
+  } from '#lib/realtime/room-reducer.ts';
+  import { RoomSocket } from '#lib/realtime/socket.ts';
 
   type LobbyRoom = Room & {
     countdown?: { matchId: string; generation: number; deadlineAt: number };

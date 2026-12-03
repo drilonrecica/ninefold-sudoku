@@ -2,9 +2,9 @@
   import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
 
-  import { ApiError, createRoom, leaveRoom, type Difficulty } from '$lib/api/client';
-  import { safeErrorKey } from '$lib/api/errors';
-  import { t } from '$lib/i18n';
+  import { ApiError, createRoom, leaveRoom, type Difficulty } from '#lib/api/client.ts';
+  import { safeErrorKey } from '#lib/api/errors.ts';
+  import { t } from '#lib/i18n/index.ts';
 
   const difficulties: Difficulty[] = ['Easy', 'Medium', 'Hard', 'Expert'];
   let displayName = $state('');
@@ -101,8 +101,9 @@
           <p>{error}</p>
           {#if activeRoomCode}
             <div class="replacement-actions">
-              <a class="button secondary" href={`/room/${activeRoomCode}`}>Return to current room</a
-              >
+              <a class="button secondary" href={`/room/${activeRoomCode}`}>
+                Return to current room
+              </a>
               <button class="button" type="button" disabled={submitting} onclick={replaceRoom}>
                 Leave and create new room
               </button>

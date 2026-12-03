@@ -1,7 +1,7 @@
-FROM node:24.18.0-alpine3.23 AS build
+FROM node:26.14.0-alpine3.24 AS build
 ENV PNPM_HOME=/pnpm
 ENV PATH=$PNPM_HOME:$PATH
-RUN corepack enable && corepack prepare pnpm@11.12.0 --activate
+RUN npm install --global pnpm@12.26.0
 WORKDIR /src
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/web/package.json apps/web/package.json
@@ -18,7 +18,7 @@ RUN pnpm --filter @ninefold/web build \
  && pnpm --filter @ninefold/web deploy --prod /out \
  && cp -R apps/web/build /out/build
 
-FROM node:24.18.0-alpine3.23
+FROM node:26.14.0-alpine3.24
 ARG VERSION=unknown
 LABEL org.opencontainers.image.title="Ninefold Sudoku web" \
       org.opencontainers.image.version="${VERSION}"

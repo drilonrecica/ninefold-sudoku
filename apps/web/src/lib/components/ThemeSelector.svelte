@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { onMount } from 'svelte';
 
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n/index.ts';
 
   type Theme = 'system' | 'light' | 'dark';
   let theme = $state<Theme>('system');

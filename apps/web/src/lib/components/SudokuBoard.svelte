@@ -8,8 +8,8 @@
     isRelated,
     moveIndex,
     rowOf,
-  } from '$lib/game/board';
-  import type { Digit, MatchCell } from '$lib/game/types';
+  } from '#lib/game/board.ts';
+  import type { Digit, MatchCell } from '#lib/game/types.ts';
 
   import CandidateGrid from './CandidateGrid.svelte';
 

@@ -1,4 +1,4 @@
-import type { ServerMessage } from '$lib/realtime/room-reducer';
+import type { ServerMessage } from '#lib/realtime/room-reducer.ts';
 
 import type {
   Digit,

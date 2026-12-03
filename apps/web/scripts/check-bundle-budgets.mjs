@@ -4,13 +4,28 @@ import { gzipSync } from 'node:zlib';
 const outputRoot = new URL('../.svelte-kit/output/client/', import.meta.url);
 const manifest = JSON.parse(await readFile(new URL('.vite/manifest.json', outputRoot), 'utf8'));
 
+const nodesDirectory = new URL(
+  '../.svelte-kit/generated/build/client-optimized/nodes/',
+  import.meta.url,
+);
+
+async function routeNode(component) {
+  for (const key of Object.keys(manifest)) {
+    const match = /^\.svelte-kit\/generated\/build\/client-optimized\/nodes\/(\d+)\.js$/.exec(key);
+    if (!match) continue;
+    const source = await readFile(new URL(`${match[1]}.js`, nodesDirectory), 'utf8');
+    if (source.includes(`/src/routes/${component}"`)) return key;
+  }
+  return undefined;
+}
+
 const entries = {
   start: Object.keys(manifest).find((key) => manifest[key].name === 'entry/start'),
   app: Object.keys(manifest).find((key) => manifest[key].name === 'entry/app'),
-  layout: '.svelte-kit/generated/client-optimized/nodes/0.js',
-  home: '.svelte-kit/generated/client-optimized/nodes/2.js',
-  multiplayer: '.svelte-kit/generated/client-optimized/nodes/8.js',
-  solo: '.svelte-kit/generated/client-optimized/nodes/13.js',
+  layout: await routeNode('+layout.svelte'),
+  home: await routeNode('+page.svelte'),
+  multiplayer: await routeNode('play/[id]/+page.svelte'),
+  solo: await routeNode('solo/+page.svelte'),
 };
 
 for (const [name, key] of Object.entries(entries)) {

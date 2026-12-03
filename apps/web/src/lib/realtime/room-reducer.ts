@@ -1,4 +1,4 @@
-import type { Room } from '$lib/api/client';
+import type { Room } from '#lib/api/client.ts';
 import type { ServerMessage } from '../../../../../contracts/generated/typescript/realtime/server';
 
 export type { ServerMessage };

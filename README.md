@@ -38,9 +38,9 @@ See [AGENTS.md](AGENTS.md) for contributor rules and documentation authority.
 
 Prerequisites:
 
-- Go 1.26.5
-- Node.js 24.18.0
-- pnpm 11.12.0
+- Go 1.27.4
+- Node.js 26
+- pnpm 12.26.0
 
 Copy `.env.example` to `.env`, review the development-only credentials, then export the variables
 before starting the applications:

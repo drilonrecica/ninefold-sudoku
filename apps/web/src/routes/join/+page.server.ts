@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 
-import { normalizeRoomCode } from '$lib/api/client';
+import { normalizeRoomCode } from '#lib/api/client.ts';
 
 import type { PageServerLoad } from './$types';
 

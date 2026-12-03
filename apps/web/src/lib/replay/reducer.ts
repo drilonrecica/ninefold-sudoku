@@ -1,4 +1,4 @@
-import type { Digit, MatchCell } from '$lib/game/types';
+import type { Digit, MatchCell } from '#lib/game/types.ts';
 
 export interface ReplayEvent {
   proofVersion: 1;

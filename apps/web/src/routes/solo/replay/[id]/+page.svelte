@@ -2,9 +2,9 @@
   import { page } from '$app/state';
   import { onMount } from 'svelte';
 
-  import SudokuBoard from '$lib/components/SudokuBoard.svelte';
-  import type { Digit, MatchCell } from '$lib/game/types';
-  import { soloDatabase, type SoloReplay } from '$lib/solo/storage';
+  import SudokuBoard from '#lib/components/SudokuBoard.svelte';
+  import type { Digit, MatchCell } from '#lib/game/types.ts';
+  import { soloDatabase, type SoloReplay } from '#lib/solo/storage.ts';
 
   let replay = $state<SoloReplay | null>(null);
   let cells = $state<MatchCell[]>([]);
@@ -104,8 +104,10 @@
           <button
             type="button"
             onclick={() => seek(position + 1)}
-            disabled={position === replay.events.length}>Next</button
+            disabled={position === replay.events.length}
           >
+            Next
+          </button>
         </div>
       </aside>
     </div>

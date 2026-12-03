@@ -1,6 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie';
 
-import type { Digit } from '$lib/game/types';
+import type { Digit } from '#lib/game/types.ts';
 
 export type SoloPlayStyle = 'Guided' | 'Classic';
 export type SoloDifficulty = 'Easy' | 'Medium' | 'Hard' | 'Expert';

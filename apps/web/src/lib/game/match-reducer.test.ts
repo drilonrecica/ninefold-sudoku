@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { ServerMessage } from '$lib/realtime/room-reducer';
+import type { ServerMessage } from '#lib/realtime/room-reducer.ts';
 
 import {
   applyMatchMessage,

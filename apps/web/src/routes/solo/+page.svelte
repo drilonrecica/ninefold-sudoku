@@ -6,10 +6,10 @@
     createSoloAssignment,
     requestSoloHint,
     validateSoloCompletion,
-  } from '$lib/api/client';
-  import NumberPad from '$lib/components/NumberPad.svelte';
-  import SudokuBoard from '$lib/components/SudokuBoard.svelte';
-  import type { Digit, MatchCell } from '$lib/game/types';
+  } from '#lib/api/client.ts';
+  import NumberPad from '#lib/components/NumberPad.svelte';
+  import SudokuBoard from '#lib/components/SudokuBoard.svelte';
+  import type { Digit, MatchCell } from '#lib/game/types.ts';
   import {
     cellsToValues,
     clearSoloData,
@@ -24,7 +24,7 @@
     type SoloAttempt,
     type SoloDifficulty,
     type SoloPlayStyle,
-  } from '$lib/solo/storage';
+  } from '#lib/solo/storage.ts';
 
   let attempt = $state<SoloAttempt | null>(null);
   let resumable = $state<SoloAttempt | null>(null);
@@ -450,8 +450,9 @@
                   disabled={busy}
                   onclick={() =>
                     start(difficulty as SoloDifficulty | 'Random', style as SoloPlayStyle)}
-                  >{difficulty}</button
                 >
+                  {difficulty}
+                </button>
               {/each}
             </div>
           </section>

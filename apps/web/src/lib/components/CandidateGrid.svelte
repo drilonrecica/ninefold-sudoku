@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Digit } from '$lib/game/types';
+  import type { Digit } from '#lib/game/types.ts';
 
   let { notes }: { notes: Digit[] } = $props();
 </script>

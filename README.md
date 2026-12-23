@@ -38,7 +38,7 @@ See [AGENTS.md](AGENTS.md) for contributor rules and documentation authority.
 
 Prerequisites:
 
-- Go 1.27.4
+- Go 1.27.5
 - Node.js 26
 - pnpm 12.26.0
 

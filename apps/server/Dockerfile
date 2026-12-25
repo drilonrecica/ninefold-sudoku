@@ -8,7 +8,7 @@ COPY apps/server apps/server
 ARG VERSION=unknown
 RUN cd apps/server && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=${VERSION}" -o /out/ninefold-api ./cmd/api
 
-FROM alpine:3.24
+FROM alpine:3.25
 ARG VERSION=unknown
 LABEL org.opencontainers.image.title="Ninefold Sudoku server" \
       org.opencontainers.image.version="${VERSION}"

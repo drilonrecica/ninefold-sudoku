@@ -1,4 +1,4 @@
-FROM node:26.14.0-alpine3.24 AS build
+FROM node:26.15.1-alpine3.24 AS build
 ENV PNPM_HOME=/pnpm
 ENV PATH=$PNPM_HOME:$PATH
 RUN npm install --global pnpm@12.26.0
@@ -18,7 +18,7 @@ RUN pnpm --filter @ninefold/web build \
  && pnpm --filter @ninefold/web deploy --prod /out \
  && cp -R apps/web/build /out/build
 
-FROM node:26.14.0-alpine3.24
+FROM node:26.15.1-alpine3.24
 ARG VERSION=unknown
 LABEL org.opencontainers.image.title="Ninefold Sudoku web" \
       org.opencontainers.image.version="${VERSION}"

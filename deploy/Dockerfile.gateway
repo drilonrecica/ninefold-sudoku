@@ -7,7 +7,7 @@ RUN go mod download github.com/caddyserver/caddy/v2@v2.11.9 \
 RUN go get google.golang.org/grpc@v1.85.0 golang.org/x/net@v0.63.0
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/caddy ./cmd/caddy
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 ARG VERSION=unknown
 LABEL org.opencontainers.image.title="Ninefold Sudoku gateway" \

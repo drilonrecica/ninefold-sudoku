@@ -3,12 +3,13 @@ module github.com/drilonrecica/ninefold-sudoku/apps/server
 go 1.27
 
 require (
+	github.com/drilonrecica/ninefold-sudoku/contracts/generated/go v0.0.0-20261223023427-6115954e5595
 	github.com/go-chi/chi/v5 v5.5.0
 	github.com/google/uuid v1.6.0
 	github.com/gowebpki/jcs v1.0.2
 	github.com/pressly/goose/v3 v3.30.2
 	github.com/rivo/uniseg v0.4.7
-	golang.org/x/text v0.44.0
+	golang.org/x/text v0.45.0
 	modernc.org/sqlite v1.64.0
 	nhooyr.io/websocket v1.8.17
 	pgregory.net/rapid v1.3.0
